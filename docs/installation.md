@@ -38,6 +38,11 @@ Installationspakete aufgenommen.
 4. Draft pruefen und im GitHub-Release veroeffentlichen. Erst dann ist die
    Version fuer Nutzer und den Updatecheck verfuegbar.
 
+Falls fuer einen Tag bereits ein Release angelegt wurde, den Release-Workflow
+manuell mit diesem Tag starten. Dieser Wiederholungsweg fuegt die Pakete dem
+vorhandenen Release hinzu; ein bereits veroeffentlichtes Release bleibt dabei
+veroeffentlicht.
+
 Fuer einen lokalen Paketierungstest zuerst `dotnet tool restore` und danach
 `.\scripts\PackageRelease.ps1 -Version 1.2.3` ausfuehren. Die Pakete liegen
 unter `artifacts\velopack\1.2.3`. Dieser Befehl veroeffentlicht nichts.
