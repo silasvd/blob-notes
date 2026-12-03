@@ -1,4 +1,7 @@
-# Entwicklung
+---
+layout: page
+title: Entwicklung
+---
 
 ## Aufbau
 
@@ -12,7 +15,7 @@
   WPF-Dispatcher. Das Projekt referenziert die App, nicht umgekehrt.
 - `samples\Notes`: fiktive, versionierte Beispieldaten, keine Anwendungsressourcen.
 - `samples\local`: optionaler, ignorierter Ordner fuer private Beispieldaten.
-- `scripts`: gemeinsame Einstiege fuer lokale Entwicklung und spaetere CI.
+- `scripts`: gemeinsame Einstiege fuer lokale Entwicklung und CI.
 - `docs`: Benutzerdokumentation, Entwicklerhinweise und Installation.
 
 ## Build und Start
@@ -69,9 +72,16 @@ aktivieren ein Offscreen-Fenster und verwenden Editorbefehle.
 
 Diese Ausgaben werden nicht versioniert.
 
-## Grenzen dieses Umbaus
+## Releases
 
-Kein MVVM-Umbau, keine neuen Produktfunktionen und noch keine
-Velopack-Abhaengigkeit. Die bestehende Editorlogik einschliesslich des
-Splitter-Fixes bleibt erhalten. Der naechste Schritt ist die unter
-[Installation](installation.md) beschriebene Paketierung.
+Die Release-Pipeline erzeugt bei Pushes auf `main` eine stabile Version aus
+`BlobNotesVersionMajorMinor` und der GitHub-Buildnummer. Sie baut und testet
+die App, paketiert den Installer und erstellt einen Draft-Release. Details
+stehen unter [Installation](installation.html).
+
+## GitHub Pages
+
+Die Website wird aus diesem `docs`-Ordner mit Jekyll gebaut. Pull Requests
+pruefen den Build; Pushes auf `main` deployen die Website unter
+https://silasvd.github.io/blob-notes/. Der Workflow liegt unter
+`.github/workflows/pages.yml`.

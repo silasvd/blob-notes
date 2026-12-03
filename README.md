@@ -3,6 +3,9 @@
 Markdown-Notizen, Aufgaben und Vorgaenge an einem Ort. Native Windows-App mit
 WPF und .NET 10; Notizen bleiben normale Markdown-Dateien.
 
+[Website und Dokumentation](https://silasvd.github.io/blob-notes/) ·
+[Neueste Windows-Version herunterladen](https://github.com/silasvd/blob-notes/releases/latest)
+
 ## Entwicklung starten
 
 Voraussetzungen: Windows und das .NET 10 SDK.
@@ -29,7 +32,7 @@ dotnet run --project .\src\BlobNotes.Desktop -- "C:\Notizen\notiz.md"
 | [src/BlobNotes.Desktop](src/BlobNotes.Desktop) | WPF-Anwendung, Assembly und Programmdatei `BlobNotes` |
 | [tests/BlobNotes.Checks](tests/BlobNotes.Checks) | Ausfuehrbare WPF-Selbsttests und Markdown-Roundtrip-Pruefung |
 | [docs](docs) | Bedienung, Entwicklung und Installation |
-| [scripts](scripts) | Build-, Test- und Publish-Skripte; kuenftig auch Installation |
+| [scripts](scripts) | Build-, Test-, Publish- und Paketierungsskripte |
 | [samples](samples) | Fiktive Demo-Notizen; lokale Daten bleiben unter `samples\local` ignoriert |
 | [artifacts](docs/development.md#build-ausgaben) | Lokale Build-, Test- und Publish-Ergebnisse, nicht in Git |
 
@@ -46,10 +49,11 @@ Anwendungsprojekt wird veroeffentlicht.
 ```
 
 Publish erstellt eine unsignierte, self-contained Windows-x64-App unter
-`artifacts\publish\win-x64`. **Noch kein Installer und keine Auto-Updates.**
+`artifacts\publish\win-x64`. Fuer die Installation mit Installer und Updates
+siehe [GitHub Releases](https://github.com/silasvd/blob-notes/releases/latest).
 Fuer den Start wird kein separat installiertes .NET benoetigt.
 
-- [Bedienung und Markdown-Format](docs/user-guide.md)
-- [Entwicklung, Tests und Projektstruktur](docs/development.md)
-- [Installation und geplante Updates](docs/installation.md)
+- [Bedienung und Markdown-Format](https://silasvd.github.io/blob-notes/user-guide.html)
+- [Entwicklung, Tests und Projektstruktur](https://silasvd.github.io/blob-notes/development.html)
+- [Installation und Updates](https://silasvd.github.io/blob-notes/installation.html)
 - [Umgang mit Demo-Daten](samples/README.md)

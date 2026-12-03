@@ -1,0 +1,10 @@
+title: BlobNotes
+description: Markdown-Notizen und Aufgaben in einer nativen Windows-App
+url: https://silasvd.github.io
+baseurl: /blob-notes
+theme: minima
+markdown: kramdown
+header_pages:
+  - installation.md
+  - user-guide.md
+  - development.md

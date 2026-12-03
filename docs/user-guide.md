@@ -1,4 +1,7 @@
-# BlobNotes: Bedienung und Markdown
+---
+layout: page
+title: Bedienung und Markdown
+---
 
 BlobNotes verwendet **WPF `RichTextBox` + `FlowDocument` + Markdig** (keine Web-Komponenten und keine gekauften Komponenten). Unveränderte Markdown-Dateien werden **byte-genau** erhalten.
 
@@ -13,7 +16,8 @@ dotnet run --project .\src\BlobNotes.Desktop -c Release -- "C:\pfad\notiz.md"
 dotnet run --project .\src\BlobNotes.Desktop -c Release -- --demo 3
 ```
 
-Ohne Pfad öffnet die App im Checkout [die Demo-Notizen](../samples/Notes);
+Ohne Pfad öffnet die App im Checkout
+[die Demo-Notizen](https://github.com/silasvd/blob-notes/tree/main/samples/Notes);
 außerhalb des Checkouts bleibt der bisherige Standardordner `Dokumente\Notes`
 erhalten. `--demo 3` zeigt alle Ansichten nacheinander (alle drei Sekunden).
 
@@ -59,7 +63,7 @@ Ein self-contained Release-Build lässt sich so erzeugen:
 
 **Windows-Sicherheit:** Die App ist unsigniert. Windows kann beim Start warnen
 oder die Ausführung abhängig von Smart App Control bzw. Unternehmensrichtlinien
-blockieren. Hinweise dazu stehen unter [Installation](installation.md).
+blockieren. Hinweise dazu stehen unter [Installation](installation.html).
 
 ## Tastenkürzel
 
@@ -98,8 +102,9 @@ Gespeichert wird automatisch 700 ms nach der letzten Änderung und beim Verlasse
 ```
 
 Die Prüfungen laufen im separaten Projekt
-[BlobNotes.Checks](../tests/BlobNotes.Checks), nicht in der ausgelieferten App.
-Berichte und genaue Aufrufe sind unter [Entwicklung](development.md) dokumentiert.
+[BlobNotes.Checks](https://github.com/silasvd/blob-notes/tree/main/tests/BlobNotes.Checks),
+nicht in der ausgelieferten App.
+Berichte und genaue Aufrufe sind unter [Entwicklung](development.html) dokumentiert.
 
 Der Roundtrip-Check ist der wichtigste Test mit echten Daten: Er zeigt sofort, welche Markdown-Konstrukte aus dem eigenen Bestand noch nicht verlustfrei erhalten bleiben.
 

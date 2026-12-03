@@ -1,11 +1,16 @@
-# Installation und Updates
+---
+layout: page
+title: Installation und Updates
+---
 
 ## Installation
 
 Eine versionierte Installation wird ueber GitHub Releases bereitgestellt.
 Das Release enthaelt den Velopack-Installer fuer Windows x64. Nach dem
-Herunterladen den Installer starten und den Anweisungen folgen. BlobNotes
-benoetigt keine separat installierte .NET-Laufzeit.
+Herunterladen den Installer starten und den Anweisungen folgen. Die
+[neueste stabile Version](https://github.com/silasvd/blob-notes/releases/latest)
+steht auf GitHub bereit. BlobNotes benoetigt keine separat installierte
+.NET-Laufzeit.
 
 Die Anwendung kann auch weiterhin fuer Entwicklung und Tests direkt aus dem
 Repository gestartet werden. Ein solcher Start ist nicht mit der installierten
