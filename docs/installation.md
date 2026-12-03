@@ -30,11 +30,13 @@ Die Demo-Daten werden nicht mit veroeffentlicht.
 - `samples`: separate Demo-Daten, nur bei ausdruecklicher Entscheidung
   Teil eines Downloads. `samples\local` ist fuer private Daten ignoriert.
 - `artifacts`: generierte Installer, Updatepakete und Updateindex.
-- `.github\workflows`: spaeter die GitHub-Actions-Workflows.
+- `.github\workflows`: CI fuer Build, Pruefungen und Windows-x64-Publish;
+  Release- und Installationsintegration folgt spaeter.
 
-Die letztgenannten Workflows und Installer werden erst mit der eigentlichen
-Release-Integration angelegt; leere Platzhalter oder funktionslose
-Installationsskripte sind nicht erforderlich.
+Die CI erzeugt ein herunterladbares, unsigniertes App-Artefakt. Installer und
+automatische Veroeffentlichungen werden erst mit der eigentlichen
+Release-Integration ergaenzt; funktionslose Installationsskripte sind nicht
+erforderlich.
 
 ## Geplanter Veroeffentlichungsweg
 
