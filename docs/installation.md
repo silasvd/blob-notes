@@ -13,10 +13,12 @@ Version verbunden und erhaelt keine automatischen Updates.
 
 ## Updates und Nutzerdaten
 
-Installierte Versionen pruefen beim Start auf stabile Updates aus den
-oeffentlichen GitHub Releases. Wenn ein Update verfuegbar ist, kann der Nutzer
-den Download und den anschliessenden Neustart bestaetigen oder ablehnen. Bei
-einem Netzwerk- oder Downloadfehler bleibt die aktuelle Version installiert.
+Installierte stabile Versionen pruefen beim Start auf stabile Updates aus den
+oeffentlichen GitHub Releases. Vorabversionen wie `0.1.0-alpha` erhalten
+Vorabversionen; stabile Installationen bekommen diese nicht angeboten. Wenn
+ein Update verfuegbar ist, kann der Nutzer den Download und den anschliessenden
+Neustart bestaetigen oder ablehnen. Bei einem Netzwerk- oder Downloadfehler
+bleibt die aktuelle Version installiert.
 
 Notizen liegen ausserhalb der Programmdateien. Ohne expliziten Pfad verwendet
 die installierte App `Dokumente\Notes`; ein Update oder eine Deinstallation
@@ -28,10 +30,11 @@ Installationspakete aufgenommen.
 
 1. Aenderungen in einen Pull Request geben; GitHub Actions baut und prueft
    die App.
-2. Nach dem Merge eine stabile Version als Tag `vMAJOR.MINOR.PATCH`
-   markieren, zum Beispiel `v1.2.3`.
+2. Nach dem Merge eine Version als Tag markieren, zum Beispiel `v1.2.3` oder
+   fuer eine Vorabversion `v0.1.0-alpha`.
 3. Der Release-Workflow baut und testet erneut und erstellt ein **Draft**-
-   GitHub-Release mit Installer und Updatepaketen.
+   GitHub-Release mit Installer und Updatepaketen. Alpha-Tags werden als
+   GitHub-Vorabversion angelegt.
 4. Draft pruefen und im GitHub-Release veroeffentlichen. Erst dann ist die
    Version fuer Nutzer und den Updatecheck verfuegbar.
 

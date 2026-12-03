@@ -7,8 +7,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ($Version -notmatch '^\d+\.\d+\.\d+$') {
-    throw "Version must use stable SemVer (for example 1.2.3): $Version"
+if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
+    throw "Version must use SemVer (for example 1.2.3 or 1.2.3-alpha.1): $Version"
 }
 
 $root = Split-Path $PSScriptRoot -Parent

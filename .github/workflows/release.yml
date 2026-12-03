@@ -36,16 +36,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if ($env:GITHUB_REF_NAME -notmatch '^v(?<version>\d+\.\d+\.\d+)$') {
-              throw "Release tags must use stable SemVer, for example v1.2.3."
+          if ($env:GITHUB_REF_NAME -notmatch '^v(?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$') {
+              throw "Release tags must use SemVer, for example v1.2.3 or v1.2.3-alpha.1."
           }
           $version = $Matches.version
           .\scripts\PackageRelease.ps1 -Version $version -Configuration Release
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          dotnet vpk upload github `
-              --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" `
-              --token $env:GITHUB_TOKEN `
-              --outputDir "artifacts/velopack/$version" `
-              --tag $env:GITHUB_REF_NAME `
-              --releaseName "BlobNotes $version"
+          $uploadArguments = @(
+              'vpk', 'upload', 'github',
+              '--repoUrl', "https://github.com/$env:GITHUB_REPOSITORY",
+              '--token', $env:GITHUB_TOKEN,
+              '--outputDir', "artifacts/velopack/$version",
+              '--tag', $env:GITHUB_REF_NAME,
+              '--releaseName', "BlobNotes $version"
+          )
+          if ($version.Contains('-')) {
+              $uploadArguments += '--pre'
+          }
+          dotnet @uploadArguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
