@@ -30,17 +30,20 @@ Installationspakete aufgenommen.
 
 1. Aenderungen in einen Pull Request geben; GitHub Actions baut und prueft
    die App.
-2. Nach dem Merge auf GitHub **Draft a new release** auswaehlen, die Version
-   einmal als neuen Tag eintragen (zum Beispiel `v1.2.3` oder `v0.1.0-alpha`)
-   und `main` als Ziel waehlen.
-3. Das Erstellen des Tags startet den Release-Workflow automatisch. Er baut
-   und testet erneut und haengt Installer und Updatepakete an den Draft.
+2. Nach dem Merge `git pull` auf `main` ausfuehren und
+   `.\scripts\Release.ps1` starten. Das Skript schlaegt die naechste
+   Alpha-Version vor, zeigt sie an und pusht den Tag erst nach Bestaetigung.
+3. GitHub Actions startet automatisch, baut und testet erneut und erstellt
+   einen Draft mit Installer und Updatepaketen.
 4. Nach erfolgreichem Workflow den Draft pruefen und veroeffentlichen. Erst
    dann ist die Version fuer Nutzer und den Updatecheck verfuegbar.
 
-Die Version wird nicht nochmals im Workflow eingetragen. Der manuelle
-Workflow-Start ist nur zur Wiederherstellung eines bereits angelegten Releases
-gedacht; der normale Weg startet automatisch durch den neuen Tag.
+Standardmaessig wird die Alpha-Nummer erhoeht, zum Beispiel von
+`v0.1.0-alpha.1` auf `v0.1.0-alpha.2`. Fuer die erste stabile Version
+`.\scripts\Release.ps1 -Bump Stable` verwenden. Weitere Optionen sind
+`Patch`, `Minor` und `Major`. Die Versionsnummer muss nicht selbst eingetippt
+werden. Ein manueller Workflow-Start bleibt nur zur Wiederherstellung eines
+bereits angelegten Releases.
 
 Fuer einen lokalen Paketierungstest zuerst `dotnet tool restore` und danach
 `.\scripts\PackageRelease.ps1 -Version 1.2.3` ausfuehren. Die Pakete liegen
