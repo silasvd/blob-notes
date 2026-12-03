@@ -1,0 +1,51 @@
+name: BlobNotes Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore local tools
+        run: dotnet tool restore
+
+      - name: Build solution
+        shell: pwsh
+        run: .\scripts\Build.ps1 -Configuration Release
+
+      - name: Run checks
+        shell: pwsh
+        run: .\scripts\Test.ps1 -Configuration Release
+
+      - name: Package and create draft release
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v(?<version>\d+\.\d+\.\d+)$') {
+              throw "Release tags must use stable SemVer, for example v1.2.3."
+          }
+          $version = $Matches.version
+          .\scripts\PackageRelease.ps1 -Version $version -Configuration Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          dotnet vpk upload github `
+              --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" `
+              --token $env:GITHUB_TOKEN `
+              --outputDir "artifacts/velopack/$version" `
+              --tag $env:GITHUB_REF_NAME `
+              --releaseName "BlobNotes $version"

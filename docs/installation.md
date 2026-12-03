@@ -1,57 +1,48 @@
 # Installation und Updates
 
-## Aktueller Stand
+## Installation
 
-BlobNotes kann aus dem Repository als unsignierte Windows-x64-App
-veroeffentlicht werden:
+Eine versionierte Installation wird ueber GitHub Releases bereitgestellt.
+Das Release enthaelt den Velopack-Installer fuer Windows x64. Nach dem
+Herunterladen den Installer starten und den Anweisungen folgen. BlobNotes
+benoetigt keine separat installierte .NET-Laufzeit.
 
-```powershell
-.\scripts\Publish.ps1
-```
+Die Anwendung kann auch weiterhin fuer Entwicklung und Tests direkt aus dem
+Repository gestartet werden. Ein solcher Start ist nicht mit der installierten
+Version verbunden und erhaelt keine automatischen Updates.
 
-Ergebnis: `artifacts\publish\win-x64\BlobNotes.exe` mit den zugehoerigen Dateien.
-Den **gesamten Ausgabeordner** gemeinsam verteilen, nicht nur die EXE.
-Die Veroeffentlichung ist self-contained und braucht keine separate
-.NET-Installation auf dem Zielrechner.
+## Updates und Nutzerdaten
 
-Es gibt aktuell noch keinen Setup-Assistenten, keine automatische Installation
-und keine Updatepruefung.
+Installierte Versionen pruefen beim Start auf stabile Updates aus den
+oeffentlichen GitHub Releases. Wenn ein Update verfuegbar ist, kann der Nutzer
+den Download und den anschliessenden Neustart bestaetigen oder ablehnen. Bei
+einem Netzwerk- oder Downloadfehler bleibt die aktuelle Version installiert.
 
-Notizen liegen ausserhalb der Programmdateien. Ein eigener Notizordner
-laesst sich beim Start als Argument uebergeben. Ohne Argument sucht die App
-nach den Demo-Daten im Checkout, sonst verwendet sie weiterhin `Dokumente\Notes`.
-Die Demo-Daten werden nicht mit veroeffentlicht.
+Notizen liegen ausserhalb der Programmdateien. Ohne expliziten Pfad verwendet
+die installierte App `Dokumente\Notes`; ein Update oder eine Deinstallation
+loescht diesen Ordner nicht. Ein eigener Notizordner oder eine einzelne Datei
+laesst sich beim Start als Argument uebergeben. Demo-Daten werden nicht in
+Installationspakete aufgenommen.
 
-## Vorbereitete Aufteilung fuer die naechsten Schritte
+## Ablauf fuer Releases
 
-- `scripts`: Build, Tests und Publish; spaeter Paketierungs- und
-  Installationsskripte.
-- `docs`: Installationsanleitung und spaeter die Downloadseite.
-- `samples`: separate Demo-Daten, nur bei ausdruecklicher Entscheidung
-  Teil eines Downloads. `samples\local` ist fuer private Daten ignoriert.
-- `artifacts`: generierte Installer, Updatepakete und Updateindex.
-- `.github\workflows`: CI fuer Build, Pruefungen und Windows-x64-Publish;
-  Release- und Installationsintegration folgt spaeter.
+1. Aenderungen in einen Pull Request geben; GitHub Actions baut und prueft
+   die App.
+2. Nach dem Merge eine stabile Version als Tag `vMAJOR.MINOR.PATCH`
+   markieren, zum Beispiel `v1.2.3`.
+3. Der Release-Workflow baut und testet erneut und erstellt ein **Draft**-
+   GitHub-Release mit Installer und Updatepaketen.
+4. Draft pruefen und im GitHub-Release veroeffentlichen. Erst dann ist die
+   Version fuer Nutzer und den Updatecheck verfuegbar.
 
-Die CI erzeugt ein herunterladbares, unsigniertes App-Artefakt. Installer und
-automatische Veroeffentlichungen werden erst mit der eigentlichen
-Release-Integration ergaenzt; funktionslose Installationsskripte sind nicht
-erforderlich.
-
-## Geplanter Veroeffentlichungsweg
-
-1. Velopack im fruehen App-Einstieg integrieren und eine dauerhafte Paket-ID
-   sowie Versionierungsregeln festlegen.
-2. Setup und Updatepakete auf Basis des self-contained Publish erzeugen.
-3. Release-Tags durch GitHub Actions bauen und testen lassen.
-4. Pakete in GitHub Releases und eine Downloadseite auf GitHub Pages bereitstellen.
-5. Updatepruefung beim Start und als manuellen Befehl ergaenzen.
-6. Aktualisierung zwischen zwei installierten Versionen testen; bei
-   Speicherfehlern oder Konflikten keinen Update-Neustart ausloesen.
+Fuer einen lokalen Paketierungstest zuerst `dotnet tool restore` und danach
+`.\scripts\PackageRelease.ps1 -Version 1.2.3` ausfuehren. Die Pakete liegen
+unter `artifacts\velopack\1.2.3`. Dieser Befehl veroeffentlicht nichts.
 
 ## Keine Codesignierung
 
 Installer und Anwendung bleiben vorerst unsigniert. Windows kann warnen;
 Smart App Control oder Unternehmensrichtlinien koennen die Ausfuehrung
-vollstaendig blockieren. Weder Velopack noch ein Installationsskript beseitigen
-diese Einschraenkung. Die Skripte aendern keine Sicherheitsrichtlinien.
+vollstaendig blockieren. Vor einer breiten Verteilung sollte Codesignierung
+eingeplant werden. Velopack beseitigt diese Einschraenkung nicht und aendert
+keine Windows-Sicherheitsrichtlinien.

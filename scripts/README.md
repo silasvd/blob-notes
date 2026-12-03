@@ -8,16 +8,20 @@ Repository-Pfade unabhaengig vom aktuellen Arbeitsverzeichnis.
 | `Build.ps1` | Solution bauen; standardmaessig Release |
 | `Test.ps1` | Selbsttests und rein lesenden Markdown-Roundtrip ausfuehren |
 | `Publish.ps1` | Self-contained Windows-x64-App erzeugen, ohne Tests oder Demo-Daten |
+| `PackageRelease.ps1` | Versionierte Velopack-Pakete fuer einen Release erzeugen |
 
 ```powershell
 .\scripts\Build.ps1 -Configuration Debug
 .\scripts\Test.ps1
 .\scripts\Publish.ps1
+dotnet tool restore
+.\scripts\PackageRelease.ps1 -Version 1.2.3
 ```
 
-Alle drei Skripte brechen bei Fehlern ab. Es werden keine globalen Tools
-installiert und keine Windows-Sicherheitsrichtlinien veraendert.
+Die Skripte brechen bei Fehlern ab. Es werden keine globalen Tools installiert
+und keine Windows-Sicherheitsrichtlinien veraendert.
 
-Hier werden spaeter auch die Velopack-Paketierung und gegebenenfalls
-Installationsskripte untergebracht. Derzeit gibt es bewusst keinen
-Platzhalter-Installer; Details stehen unter [Installation](../docs/installation.md).
+Das lokale `vpk`-Tool ist in `dotnet-tools.json` festgelegt. Das Paket-Skript
+erzeugt Installations- und Updatepakete unter `artifacts\velopack\<Version>`.
+GitHub-Releases werden ausschliesslich durch Tags erstellt; Details stehen
+unter [Installation](../docs/installation.md).
