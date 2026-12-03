@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+artifacts/
+samples/local/
+.vs/
+*.user
+*.suo

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BlobNotes.Desktop/BlobNotes.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BlobNotes.Checks/BlobNotes.Checks.csproj" />
+  </Folder>
+</Solution>
