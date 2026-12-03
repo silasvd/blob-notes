@@ -30,18 +30,17 @@ Installationspakete aufgenommen.
 
 1. Aenderungen in einen Pull Request geben; GitHub Actions baut und prueft
    die App.
-2. Nach dem Merge eine Version als Tag markieren, zum Beispiel `v1.2.3` oder
-   fuer eine Vorabversion `v0.1.0-alpha`.
-3. Der Release-Workflow baut und testet erneut und erstellt ein **Draft**-
-   GitHub-Release mit Installer und Updatepaketen. Alpha-Tags werden als
-   GitHub-Vorabversion angelegt.
-4. Draft pruefen und im GitHub-Release veroeffentlichen. Erst dann ist die
-   Version fuer Nutzer und den Updatecheck verfuegbar.
+2. Nach dem Merge auf GitHub **Draft a new release** auswaehlen, die Version
+   einmal als neuen Tag eintragen (zum Beispiel `v1.2.3` oder `v0.1.0-alpha`)
+   und `main` als Ziel waehlen.
+3. Das Erstellen des Tags startet den Release-Workflow automatisch. Er baut
+   und testet erneut und haengt Installer und Updatepakete an den Draft.
+4. Nach erfolgreichem Workflow den Draft pruefen und veroeffentlichen. Erst
+   dann ist die Version fuer Nutzer und den Updatecheck verfuegbar.
 
-Falls fuer einen Tag bereits ein Release angelegt wurde, den Release-Workflow
-manuell mit diesem Tag starten. Dieser Wiederholungsweg fuegt die Pakete dem
-vorhandenen Release hinzu; ein bereits veroeffentlichtes Release bleibt dabei
-veroeffentlicht.
+Die Version wird nicht nochmals im Workflow eingetragen. Der manuelle
+Workflow-Start ist nur zur Wiederherstellung eines bereits angelegten Releases
+gedacht; der normale Weg startet automatisch durch den neuen Tag.
 
 Fuer einen lokalen Paketierungstest zuerst `dotnet tool restore` und danach
 `.\scripts\PackageRelease.ps1 -Version 1.2.3` ausfuehren. Die Pakete liegen
