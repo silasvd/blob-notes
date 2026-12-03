@@ -62,12 +62,9 @@ public partial class App : Application
     {
         try
         {
-            var manager = new UpdateManager(new GithubSource(ReleaseRepositoryUrl, accessToken: null, prerelease: true));
+            var manager = new UpdateManager(new GithubSource(ReleaseRepositoryUrl, accessToken: null, prerelease: false));
             if (!manager.IsInstalled)
                 return;
-
-            if (manager.CurrentVersion?.IsPrerelease != true)
-                manager = new UpdateManager(new GithubSource(ReleaseRepositoryUrl, accessToken: null, prerelease: false));
 
             var update = await manager.CheckForUpdatesAsync();
             if (update is null)

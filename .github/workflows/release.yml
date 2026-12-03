@@ -2,13 +2,7 @@ name: BlobNotes Release
 
 on:
   push:
-    tags: ['v*.*.*']
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Existing version tag to package and attach assets to
-        required: true
-        type: string
+    branches: [main]
 
 permissions:
   contents: write
@@ -20,8 +14,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.inputs.release_tag || github.ref }}
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
@@ -31,38 +23,75 @@ jobs:
       - name: Restore local tools
         run: dotnet tool restore
 
+      - name: Determine release version
+        id: version
+        shell: pwsh
+        run: |
+          $project = '.\src\BlobNotes.Desktop\BlobNotes.Desktop.csproj'
+          $majorMinor = dotnet msbuild $project -getProperty:BlobNotesVersionMajorMinor
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the app version from the project file.' }
+          $majorMinor = $majorMinor.Trim()
+          if ($majorMinor -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+              throw "BlobNotesVersionMajorMinor must be MAJOR.MINOR, got '$majorMinor'."
+          }
+
+          $version = "$majorMinor.$env:GITHUB_RUN_NUMBER"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Release version: $version"
+
       - name: Build solution
         shell: pwsh
-        run: .\scripts\Build.ps1 -Configuration Release
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: .\scripts\Build.ps1 -Configuration Release -Version $env:RELEASE_VERSION
 
       - name: Run checks
         shell: pwsh
-        run: .\scripts\Test.ps1 -Configuration Release
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: .\scripts\Test.ps1 -Configuration Release -Version $env:RELEASE_VERSION
 
-      - name: Package and attach release assets
+      - name: Package release
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: .\scripts\PackageRelease.ps1 -Version $env:RELEASE_VERSION -Configuration Release
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $tag = "v$env:RELEASE_VERSION"
+          gh release view $tag --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) {
+              Write-Host "Reusing existing release $tag."
+          }
+          else {
+              gh release create $tag `
+                  --target $env:GITHUB_SHA `
+                  --title "BlobNotes $env:RELEASE_VERSION" `
+                  --generate-notes `
+                  --draft
+              if ($LASTEXITCODE -ne 0) { throw "Could not create draft release $tag." }
+          }
+
+      - name: Upload release assets
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if ($env:RELEASE_TAG -notmatch '^v(?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$') {
-              throw "Release tags must use SemVer, for example v1.2.3 or v1.2.3-alpha.1."
-          }
-          $version = $Matches.version
-          .\scripts\PackageRelease.ps1 -Version $version -Configuration Release
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
+          $tag = "v$env:RELEASE_VERSION"
           $uploadArguments = @(
               'vpk', 'upload', 'github',
               '--repoUrl', "https://github.com/$env:GITHUB_REPOSITORY",
               '--token', $env:GITHUB_TOKEN,
-              '--outputDir', "artifacts/velopack/$version",
-              '--tag', $env:RELEASE_TAG,
-              '--releaseName', "BlobNotes $version"
+              '--outputDir', "artifacts/velopack/$env:RELEASE_VERSION",
+              '--tag', $tag,
+              '--releaseName', "BlobNotes $env:RELEASE_VERSION",
+              '--merge'
           )
-          if ($version.Contains('-')) {
-              $uploadArguments += '--pre'
-          }
-          $uploadArguments += '--merge'
           dotnet @uploadArguments
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

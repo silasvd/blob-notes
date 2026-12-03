@@ -14,8 +14,8 @@ Version verbunden und erhaelt keine automatischen Updates.
 ## Updates und Nutzerdaten
 
 Installierte stabile Versionen pruefen beim Start auf stabile Updates aus den
-oeffentlichen GitHub Releases. Vorabversionen wie `0.1.0-alpha` erhalten
-Vorabversionen; stabile Installationen bekommen diese nicht angeboten. Wenn
+oeffentlichen GitHub Releases. Auch bestehende Alpha-Installationen pruefen
+stabile Releases und koennen so auf die neue Versionslinie aktualisieren. Wenn
 ein Update verfuegbar ist, kann der Nutzer den Download und den anschliessenden
 Neustart bestaetigen oder ablehnen. Bei einem Netzwerk- oder Downloadfehler
 bleibt die aktuelle Version installiert.
@@ -30,24 +30,23 @@ Installationspakete aufgenommen.
 
 1. Aenderungen in einen Pull Request geben; GitHub Actions baut und prueft
    die App.
-2. Nach dem Merge `git pull` auf `main` ausfuehren und
-   `.\scripts\Release.ps1` starten. Das Skript schlaegt die naechste
-   Alpha-Version vor, zeigt sie an und pusht den Tag erst nach Bestaetigung.
-3. GitHub Actions startet automatisch, baut und testet erneut und erstellt
-   einen Draft mit Installer und Updatepaketen.
-4. Nach erfolgreichem Workflow den Draft pruefen und veroeffentlichen. Erst
+2. Jeder Push auf `main` startet den Release-Workflow. Er liest `MAJOR.MINOR`
+   aus `BlobNotesVersionMajorMinor` in der Projektdatei und ergaenzt die
+   eindeutige GitHub-Buildnummer als dritte Komponente, z. B. `0.1.42`.
+3. Der Workflow baut und testet die App, prueft die eingebettete App-Version
+   gegen die Paketversion und erstellt den passenden Git-Tag sowie einen Draft
+   mit Installer und Updatepaketen.
+4. Den Draft pruefen und veroeffentlichen. Erst
    dann ist die Version fuer Nutzer und den Updatecheck verfuegbar.
 
-Standardmaessig wird die Alpha-Nummer erhoeht, zum Beispiel von
-`v0.1.0-alpha.1` auf `v0.1.0-alpha.2`. Fuer die erste stabile Version
-`.\scripts\Release.ps1 -Bump Stable` verwenden. Weitere Optionen sind
-`Patch`, `Minor` und `Major`. Die Versionsnummer muss nicht selbst eingetippt
-werden. Ein manueller Workflow-Start bleibt nur zur Wiederherstellung eines
-bereits angelegten Releases.
+Die gepflegte Versionsbasis steht nur in der Projektdatei. Fuer eine neue
+Haupt- oder Nebenversion dort `BlobNotesVersionMajorMinor` anpassen; die
+dritte Komponente wird automatisch vergeben. Es muss weder eine Versionsnummer
+eingegeben noch ein Git-Tag manuell erstellt werden.
 
 Fuer einen lokalen Paketierungstest zuerst `dotnet tool restore` und danach
-`.\scripts\PackageRelease.ps1 -Version 1.2.3` ausfuehren. Die Pakete liegen
-unter `artifacts\velopack\1.2.3`. Dieser Befehl veroeffentlicht nichts.
+`.\scripts\PackageRelease.ps1 -Version 0.1.42` ausfuehren. Die Pakete liegen
+unter `artifacts\velopack\0.1.42`. Dieser Befehl veroeffentlicht nichts.
 
 ## Keine Codesignierung
 

@@ -2,7 +2,8 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
-    [string]$NotesFolder
+    [string]$NotesFolder,
+    [string]$Version
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,7 +17,15 @@ if (-not (Test-Path -LiteralPath $notes -PathType Container)) {
 }
 
 $project = Join-Path $root 'tests\BlobNotes.Checks\BlobNotes.Checks.csproj'
-dotnet build $project --configuration $Configuration
+$buildArguments = @('build', $project, '--configuration', $Configuration)
+if ($Version) {
+    if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
+        throw "Version must use SemVer (for example 1.2.3): $Version"
+    }
+    $buildArguments += "-p:Version=$Version"
+}
+
+dotnet @buildArguments
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $reports = Join-Path $root 'artifacts\test-results'

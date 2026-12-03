@@ -20,7 +20,7 @@ $arguments = @(
 
 if ($Version) {
     if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
-        throw "Version must use SemVer (for example 1.2.3 or 1.2.3-alpha.1): $Version"
+        throw "Version must use SemVer (for example 0.1.42): $Version"
     }
     $arguments += "-p:Version=$Version"
 }
