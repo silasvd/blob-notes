@@ -1,5 +1,6 @@
 title: BlobNotes
 description: Markdown-Notizen und Aufgaben in einer nativen Windows-App
+lang: de
 url: https://silasvd.github.io
 baseurl: /blob-notes
 theme: minima
